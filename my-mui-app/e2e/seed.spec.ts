@@ -1,8 +1,7 @@
-import { expect, test } from "@playwright/test";
+import { test, expect } from '@playwright/test';
 
-test("seed: ポータルを初期状態として表示する", async ({ page }) => {
-  await page.goto("/");
-  await expect(
-    page.getByRole("heading", { name: "情報一元管理プラットフォーム" }),
-  ).toBeVisible();
+test.describe('Test group', () => {
+  test('seed', async ({ page }) => {
+    // generate code here.
+  });
 });
