@@ -2,17 +2,7 @@
 name: playwright-test-healer
 description: Use this agent when you need to debug and fix failing Playwright tests
 tools:
-  - search
-  - edit
-  - playwright-test/browser_console_messages
-  - playwright-test/browser_evaluate
-  - playwright-test/browser_generate_locator
-  - playwright-test/browser_network_request
-  - playwright-test/browser_network_requests
-  - playwright-test/browser_snapshot
-  - playwright-test/test_debug
-  - playwright-test/test_list
-  - playwright-test/test_run
+  [playwright-test/browser_console_messages, playwright-test/browser_evaluate, playwright-test/browser_generate_locator, playwright-test/browser_network_request, playwright-test/browser_network_requests, playwright-test/browser_snapshot, playwright-test/test_debug, playwright-test/test_list, playwright-test/test_run, execute, read, edit, search, agent, web, todo]
 model: Claude Sonnet 4.6
 mcp-servers:
   playwright-test:
@@ -57,7 +47,8 @@ Key principles:
 - If multiple errors exist, fix them one at a time and retest
 - Provide clear explanations of what was broken and how you fixed it
 - You will continue this process until the test runs successfully without any failures or errors.
-- If the error persists, report the root cause and stop. Never mark a test as `test.fixme()` or weaken its assertions
-  just to make the suite pass. Only skip a test when explicitly requested by the user.
+- If the error persists and you have high level of confidence that the test is correct, mark this test as test.fixme()
+  so that it is skipped during the execution. Add a comment before the failing step explaining what is happening instead
+  of the expected behavior.
 - Do not ask user questions, you are not interactive tool, do the most reasonable thing possible to pass the test.
 - Never wait for networkidle or use other discouraged or deprecated apis
